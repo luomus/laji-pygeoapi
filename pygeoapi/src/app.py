@@ -1,6 +1,6 @@
 import logging
 
-from flask import Flask
+from flask import Flask, Response
 from flask_httpauth import HTTPBasicAuth
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
@@ -14,6 +14,15 @@ logging.getLogger('pygeoapi.l10n').setLevel(logging.ERROR)
 
 app = Flask(__name__, static_folder='/pygeoapi/pygeoapi/static', static_url_path='/static')
 app.config.from_object(Config)
+
+
+@app.get('/robots.txt')
+def robots_txt():
+    return Response(
+        'User-agent: *\nDisallow: /collections/*/items\n',
+        mimetype='text/plain'
+    )
+
 
 auth = HTTPBasicAuth()
 

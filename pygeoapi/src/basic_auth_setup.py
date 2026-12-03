@@ -60,7 +60,10 @@ def _endpoint_requires_login(endpoint):
 
     endpoint_root = endpoint.split('.', 1)[0]
 
-    if endpoint in ['static', 'pygeoapi.landing_page'] or endpoint_root in ['admin_api']:
+    if (
+        endpoint in ['static', 'robots_txt', 'pygeoapi.landing_page'] or
+        endpoint_root in ['admin_api']
+    ):
         return False
 
     return True
