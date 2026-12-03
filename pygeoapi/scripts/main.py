@@ -243,7 +243,9 @@ def main():
 
     # Update the PyGeoAPI configuration with metadata info
     logger.info("Updating PyGeoAPI configuration with metadata...")
-    edit_config.add_resources_to_config(config["pygeoapi_config_out"], config["db_path_in_config"])
+    edit_config.add_resources_to_config(
+        config["pygeoapi_config_out"], config["db_path_in_config"], config["target"]
+    )
 
     # If running in Openshift/Kubernetes, replace the config map and restart
     if config['run_in_openshift']:

@@ -57,13 +57,14 @@ def add_to_pygeoapi_config(template_resource, template_params, pygeoapi_config_o
     with open(pygeoapi_config_out, "a") as file:
         file.write(template)
 
-def add_resources_to_config(pygeoapi_config_out, db_path_in_config):
+def add_resources_to_config(pygeoapi_config_out, db_path_in_config, target='default'):
     """
-    This function adds metadata and lajiapi collection information to the pygeoapi config file.
+    Adds metadata and, for Virva only, the live lajiapi collection.
 
     Parameters:
     pygeoapi_config_out (str): The path to the pygeoapi config file
     db_path_in_config (str): path to the tinydb catalogue that stores metadata information
+    target (str): deployment target; only 'virva' includes lajiapi-connection
     """
     config_template = f"""
     occurrence-metadata:
@@ -88,6 +89,8 @@ def add_resources_to_config(pygeoapi_config_out, db_path_in_config):
             id_field: externalId
             time_field: recordCreated
             title_field: title
+    """
+    lajiapi_template = f"""
     lajiapi-connection:
         type: collection
         title: All Data as Center Points
@@ -132,5 +135,7 @@ def add_resources_to_config(pygeoapi_config_out, db_path_in_config):
     # Append the filled template to the output config file
     with open(pygeoapi_config_out, "a") as file:
         file.write(config_template)
+        if target == 'virva':
+            file.write(lajiapi_template)
         logger.info(f"metadata ({db_path_in_config}) added to config file {pygeoapi_config_out}")
         
