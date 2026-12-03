@@ -4,8 +4,6 @@ from pathlib import Path
 from datetime import datetime
 from tinydb import TinyDB
 from scripts import edit_db, compute_variables, edit_config
-import os
-from dotenv import load_dotenv
 import logging
 
 logger = logging.getLogger(__name__)
@@ -55,7 +53,6 @@ def create_metadata(template_resource, metadata_db_path, pygeoapi_config_out):
             raise ValueError(f"Unknown geometry type for table {table_name}")
 
         # Create parameters dictionary to fill the template for pygeoapi config file
-        load_dotenv()
         template_params = {
             "<placeholder_table_name>": table_name,
             "<placeholder_geom_type>": geom_type,
@@ -63,11 +60,7 @@ def create_metadata(template_resource, metadata_db_path, pygeoapi_config_out):
             "<placeholder_amount_of_occurrences>": str(no_of_occurrences),
             "<placeholder_bbox>": str(bbox),
             "<placeholder_min_date>": min_date,
-            "<placeholder_max_date>": max_date,
-            "<placeholder_postgres_host>": os.getenv('POSTGRES_HOST'),
-            "<placeholder_postgres_password>": os.getenv('POSTGRES_PASSWORD'),
-            "<placeholder_postgres_user>": os.getenv('POSTGRES_USER'),
-            "<placeholder_db_name>": os.getenv('POSTGRES_DB')
+            "<placeholder_max_date>": max_date
         }
 
         metadata_dict = {

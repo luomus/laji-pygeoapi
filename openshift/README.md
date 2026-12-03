@@ -32,14 +32,14 @@ echo -n <value to be encoded> | base64
 Process the template and create a list of objects.
 
 ```
-oc process -f template.yaml --param-file=test.env > processed-template.yaml
+oc process -f openshift/template.yaml --param-file=openshift/test.env > openshift/processed-template.yaml
 ```
 
 If you are deploying the API for the first time, process also the pygeoapi config template. Later on the config
 shouldn't be updated manually since it can cause errors for the API.
 
 ```
-oc process -f pygeoapi-config-template.yaml --param-file=test.env --ignore-unknown-parameters=true > processed-config-template.yaml
+oc process -f openshift/pygeoapi-config-template.yaml --param-file=openshift/test.env --ignore-unknown-parameters=true > openshift/processed-config-template.yaml
 ```
 
 

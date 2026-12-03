@@ -367,6 +367,23 @@ objects:
                       key: INTERNAL_POSTGRES_USER
                 - name: POSTGRES_HOST
                   value: postgres-${NAME_PREFIX}${BRANCH}
+                - name: PROVIDER_DB_HOST
+                  value: postgres-${NAME_PREFIX}${BRANCH}
+                - name: PROVIDER_DB_NAME
+                  valueFrom:
+                    secretKeyRef:
+                      name: "db-secret-${NAME_PREFIX}${BRANCH}"
+                      key: POSTGRES_DB
+                - name: PROVIDER_DB_USER
+                  valueFrom:
+                    secretKeyRef:
+                      name: "db-secret-${NAME_PREFIX}${BRANCH}"
+                      key: POSTGRES_USER
+                - name: PROVIDER_DB_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: "db-secret-${NAME_PREFIX}${BRANCH}"
+                      key: POSTGRES_PASSWORD
                 - name: LAJI_API_URL
                   value: ${LAJI_API_URL}
                 - name: BIOGEOGRAPHICAL_PROVINCES
